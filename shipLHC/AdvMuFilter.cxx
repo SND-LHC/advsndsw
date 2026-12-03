@@ -435,8 +435,9 @@ void AdvMuFilter::GetPosition(Int_t detID, TVector3 &A, TVector3 &B)
     // Get the corresponding node, which is a sensor made of strips
     TGeoNode *W = nav->GetCurrentNode();
     TGeoBBox *S = dynamic_cast<TGeoBBox *>(W->GetVolume()->GetShape());
-    // knowing the strip, get the postion along the sensor
-    local_pos[1] = (strip - (advsnd::strips / 2)) * (advsnd::sensor_length / advsnd::strips);
+    // knowing the strip, get the position of its centre across the sensor: the digitisation assigns
+    // strip = floor(local_y / pitch + strips / 2), so strip s covers [s - strips / 2, s + 1 - strips / 2) pitches
+    local_pos[1] = (strip - (advsnd::strips / 2) + 0.5) * (advsnd::sensor_length / advsnd::strips);
     Double_t left_pos[3] = {S->GetDX(), local_pos[1], 0};
     Double_t right_pos[3] = {-(S->GetDX()), local_pos[1], 0};
     Double_t global_left_pos[3], global_right_pos[3];
